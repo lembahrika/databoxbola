@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liverpool - Profil Klub & Pemain | Databox Bola</title>
+  <meta name="description" content="Profil lengkap Liverpool: sejarah klub, stadion Anfield, daftar pemain, dan informasi terbaru.">
+  <link rel="canonical" href="https://databoxbola.pages.dev/epl/liverpool/">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsTeam",
+    "name": "Liverpool",
+    "sport": "Soccer",
+    "url": "https://databoxbola.pages.dev/epl/liverpool/",
+    "logo": "https://databoxbola.pages.dev/assets/images/clubs/liverpool.png",
+    "memberOf": {
+      "@type": "SportsOrganization",
+      "name": "Premier League"
+    },
+    "location": {
+      "@type": "Place",
+      "name": "Anfield",
+      "address": "Anfield Road, Liverpool, England"
+    }
+  }
+  </script>
+
+  <style>
+    body { font-family:'Roboto', sans-serif; background:#fff; color:#222; line-height:1.8; }
+    main { padding:30px 20px 60px; max-width:1100px; margin:0 auto; }
+    h1 { font-size:2.2rem; margin-bottom:25px; color:#111; border-bottom:3px solid #c8102e; padding-bottom:10px; }
+    .club-profile { display:flex; flex-wrap:wrap; gap:25px; }
+    .club-infobox { flex:1 1 280px; background:#fafafa; border:1px solid #ddd; border-radius:10px; padding:20px; height:fit-content; box-shadow:0 2px 4px rgba(0,0,0,0.05); }
+    .club-infobox img { width:100%; max-width:180px; display:block; margin:0 auto 20px; }
+    .club-infobox table { width:100%; border-collapse:collapse; }
+    .club-infobox th { text-align:left; width:38%; font-weight:600; color:#555; padding:6px 0; vertical-align:top; }
+    .club-infobox td { color:#333; padding:6px 0; }
+    .club-infobox a { color:#0066cc; text-decoration:none; }
+    .club-infobox a:hover { text-decoration:underline; }
+    .club-history, .club-players { flex:2 1 640px; background:#fff; }
+    .club-history h2, .club-players h2 { font-size:1.5rem; margin-top:0; margin-bottom:15px; color:#111; border-bottom:2px solid #ccc; padding-bottom:6px; }
+    .club-history p { margin-bottom:18px; text-align:justify; }
+    .club-players ul { margin:0; padding-left:20px; }
+    .club-players li { margin-bottom:8px; }
+    .club-players a { color:#0044cc; text-decoration:none; }
+    .club-players a:hover { text-decoration:underline; }
+    @media (max-width:768px){ .club-profile { flex-direction:column; } .club-infobox { margin-bottom:25px; } }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <div id="header"></div>
+
+  <main class="club-profile">
+    <h1>Liverpool</h1>
+
+    <aside class="club-infobox">
+      <img src="../../assets/images/clubs/liverpool.png" alt="Logo Liverpool">
+      <table>
+        <tr><th>Berdiri</th><td>1892</td></tr>
+        <tr><th>Stadion</th><td>Anfield</td></tr>
+        <tr><th>Kapasitas</th><td>54.074</td></tr>
+        <tr><th>Manajer</th><td>Jürgen Klopp</td></tr>
+        <tr><th>Lokasi</th><td>Liverpool, Inggris</td></tr>
+        <tr><th>Situs Resmi</th><td><a href="https://www.liverpoolfc.com" target="_blank">liverpoolfc.com</a></td></tr>
+      </table>
+    </aside>
+
+    <section class="club-history">
+      <h2>Sejarah Singkat</h2>
+      <p>Liverpool FC didirikan pada tahun 1892. Klub ini dikenal dengan julukan "The Reds" dan memiliki sejarah panjang di liga domestik maupun Eropa, termasuk 19 gelar liga dan 6 trofi Liga Champions UEFA.</p>
+      <p>Stadion Anfield menjadi salah satu stadion paling ikonik di dunia, dengan basis penggemar yang fanatik dan atmosfer pertandingan yang legendaris.</p>
+    </section>
+
+    <section class="club-players">
+      <h2>Daftar Pemain Utama 2024/2025</h2>
+      <ul>
+        <li><a href="../../players/alisson-becker/index.html">Alisson Becker</a> (Kiper)</li>
+        <li><a href="../../players/virgil-van-dijk/index.html">Virgil van Dijk</a></li>
+        <li><a href="../../players/trent-alexander-arnold/index.html">Trent Alexander-Arnold</a></li>
+        <li><a href="../../players/mo-salah/index.html">Mohamed Salah</a></li>
+        <li><a href="../../players/darwin-nunez/index.html">Darwin Núñez</a></li>
+        <li><a href="../../players/fabinho/index.html">Fabinho</a></li>
+        <li><a href="../../players/harvey-elliott/index.html">Harvey Elliott</a></li>
+      </ul>
+    </section>
+
+    <section id="latest-news" style="margin-top:50px;">
+      <h2>Berita Terbaru</h2>
+      <div id="news-container">
+        <p>Memuat berita...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <script>
+    fetch('../../assets/header.html')
+      .then(res => res.text())
+      .then(data => document.getElementById('header').innerHTML = data);
+
+    fetch('../../assets/footer.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+        document.getElementById('year').textContent = new Date().getFullYear();
+      });
+
+    // Berita dinamis
+    fetch('./news/news-list.json')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('news-container');
+        container.innerHTML = '';
+        data.sort((a,b)=>new Date(b.date)-new Date(a.date));
+        data.forEach(item=>{
+          const article = document.createElement('article');
+          article.className='news-item';
+          article.style.cssText='background:#fafafa;border:1px solid #ddd;border-radius:10px;padding:16px 20px;margin-bottom:20px;line-height:1.7;box-shadow:0 2px 5px rgba(0,0,0,0.05);';
+          article.innerHTML=`<h3 style="margin-bottom:6px;"><a href="./news/${item.url}" style="color:#b30000;text-decoration:none;">${item.title}</a></h3><p style="color:#666;font-size:0.9em;margin-bottom:8px;">${new Date(item.date).toLocaleDateString('id-ID')}</p><p>${item.excerpt}</p>`;
+          container.appendChild(article);
+        });
+      })
+      .catch(err=>{console.error(err);document.getElementById('news-container').innerHTML='<p>Gagal memuat berita terbaru.</p>';});
+  </script>
+</body>
+</html>

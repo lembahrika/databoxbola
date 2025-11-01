@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita Manchester United - Databox Bola</title>
+  <meta name="description" content="Kumpulan berita terbaru seputar Manchester United: hasil pertandingan, transfer pemain, dan update terkini.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="header"></div>
+
+  <main class="content-area">
+    <section class="news-list-section">
+      <h1>Berita Terbaru Manchester United</h1>
+      <div id="news-container" class="news-list"></div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    // Load header & footer universal
+    fetch('../../../assets/header.html')
+      .then(res => res.text())
+      .then(data => document.getElementById('header').innerHTML = data);
+
+    fetch('../../../assets/footer.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+        document.getElementById('year').textContent = new Date().getFullYear();
+      });
+
+    // Load daftar berita dari JSON
+    fetch('news-list.json')
+      .then(res => res.json())
+      .then(articles => {
+        const container = document.getElementById('news-container');
+        articles.sort((a, b) => new Date(b.date) - new Date(a.date));
+        articles.forEach(article => {
+          const item = document.createElement('div');
+          item.classList.add('news-card');
+          item.innerHTML = `
+            <a href="${article.url}" class="news-link">
+              <h2>${article.title}</h2>
+              <p class="news-date">${new Date(article.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+              <p class="news-excerpt">${article.excerpt}</p>
+            </a>
+          `;
+          container.appendChild(item);
+        });
+      })
+      .catch(() => {
+        document.getElementById('news-container').innerHTML = '<p>Belum ada berita terbaru.</p>';
+      });
+  </script>
+
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f9f9fb;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    .content-area {
+      padding: 30px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .news-list-section h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #111;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .news-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 20px;
+      transition: 0.3s;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .news-card:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .news-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .news-card h2 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      color: #c8102e; /* warna khas MU */
+    }
+
+    .news-date {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .news-excerpt {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .content-area {
+        padding: 25px 15px;
+      }
+      .news-card {
+        padding: 18px;
+      }
+      .news-card h2 {
+        font-size: 18px;
+      }
+      .news-excerpt {
+        font-size: 15px;
+      }
+    }
+  </style>
+</body>
+</html>

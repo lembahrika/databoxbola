@@ -1,0 +1,359 @@
+:root {
+  --bg: #05060a;
+  --card: #0c0e15;
+  --accent: #7ef4ff;
+  --text: #e8eef5;
+  --muted: #9aa3b2;
+  --border: rgba(255,255,255,0.06);
+  --radius: 14px;
+  font-family: 'Roboto', system-ui, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+  font-size: 16px;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* HEADER */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo img { width: 42px; height: 42px; border-radius: 8px; }
+.brand { font-weight: 700; font-size: 18px; }
+
+nav.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+nav.top-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+nav.top-nav a:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* HAMBURGER MENU */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+  font-size: 26px;
+  color: var(--accent);
+  background: none;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    right: 20px;
+    top: 18px;
+  }
+  nav.top-nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: rgba(10, 12, 20, 0.97);
+    border-radius: var(--radius);
+    padding: 12px;
+    border: 1px solid var(--border);
+    position: absolute;
+    top: 65px;
+    left: 0;
+    z-index: 50;
+  }
+  nav.top-nav.active {
+    display: flex;
+  }
+  nav.top-nav a {
+    padding: 10px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+  nav.top-nav a:last-child { border-bottom: none; }
+}
+
+/* ===== FOOTER STYLE ===== */
+.site-footer {
+  background: rgba(15, 15, 25, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 60px 20px;
+  color: #ccc;
+  margin-top: 60px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-left {
+  flex: 1 1 300px;
+}
+
+.footer-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.footer-desc {
+  margin: 0 0 8px 0;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.footer-contact a {
+  color: var(--accent, #00e5ff);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-contact a:hover {
+  color: #a8f9ff;
+}
+
+.footer-right {
+  flex: 1 1 300px;
+}
+
+.footer-subtitle {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+
+.footer-links a {
+  color: #bbb;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+}
+
+.footer-links a:hover {
+  color: #00e5ff;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 40px 20px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* HOMEPAGE */
+.page-hero {
+  text-align: center;
+  margin: 40px 0;
+}
+.page-hero h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+.page-hero p {
+  color: var(--muted);
+  max-width: 700px;
+  margin: 10px auto;
+}
+
+.league-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+.league-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+.league-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(180deg, rgba(126,244,255,0.03), rgba(126,244,255,0.01));
+}
+.league-card img {
+  width: 100%;
+  height: auto;
+  max-width: 500px;
+  border-radius: var(--radius);
+}
+
+.league-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 60px auto;
+  max-width: 1100px;
+  padding: 0 20px;
+}
+
+.league-logo {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 15px;
+}
+
+.league-intro {
+  flex: 1;
+  min-width: 280px;
+}
+
+.league-intro h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.league-intro p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.club-list-section {
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+}
+
+.club-list-section h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+.club-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 30px;
+}
+
+.club-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.club-card:hover {
+  background: rgba(0, 229, 255, 0.1);
+  transform: translateY(-4px);
+}
+
+.club-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.club-name {
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+
+/* CLUB PAGE */
+.club-header {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+.club-header img {
+  width: 180px;
+  height: auto;
+  border-radius: var(--radius);
+}
+.club-info h1 {
+  margin-bottom: 8px;
+}
+.info-box {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 768px) {
+  .league-grid { grid-template-columns: 1fr 1fr; }
+  .club-header { flex-direction: column; align-items: center; text-align: center; }
+  .club-header img { width: 140px; }
+}
+@media (max-width: 500px) {
+  .league-grid { grid-template-columns: 1fr; }
+}
